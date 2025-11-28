@@ -1,0 +1,50 @@
+# احفظ هذا الكود في ملف باسم: my_identity.py
+
+import hashlib
+import datetime
+import json
+from typing import Dict, List
+
+class DigitalIdentity:
+    def __init__(self, name: str, skills: List[str], interests: List[str]):
+        self.name = name
+        self.skills = skills
+        self.interests = interests
+        self.creation_date = datetime.datetime.now()
+        self.identity_hash = self._generate_identity_hash()
+    
+    def _generate_identity_hash(self) -> str:
+        identity_data = f"{self.name}{''.join(self.skills)}{self.creation_date.timestamp()}"
+        return hashlib.sha256(identity_data.encode()).hexdigest()
+    
+    def to_dict(self) -> Dict:
+        return {
+            "name": self.name,
+            "skills": self.skills,
+            "interests": self.interests,
+            "creation_date": self.creation_date.isoformat(),
+            "identity_hash": self.identity_hash
+        }
+    
+    def display_identity(self):
+        print("🆔 " + "="*50)
+        print(f"🌟 الهوية الرقمية لـ: {self.name}")
+        print(f"🆔 الرقم التعريفي: {self.identity_hash[:16]}...")
+        print("💼 المهارات:")
+        for skill in self.skills:
+            print(f"   • {skill}")
+
+if __name__ == "__main__":
+    # إنشاء هويتك
+    my_identity = DigitalIdentity(
+        name="وايدي",
+        skills=["Python", "AI", "Web Development"],
+        interests=["Technology", "Programming"]
+    )
+    
+    my_identity.display_identity()
+    
+    # حفظ في ملف JSON
+    with open("my_identity.json", "w", encoding="utf-8") as f:
+        json.dump(my_identity.to_dict(), f, ensure_ascii=False, indent=2)
+    print("💾 تم الحفظ في my_identity.json")
